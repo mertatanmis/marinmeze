@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 48 20% 98%;
+    --foreground: 210 40% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 12%;
+
+    --primary: 210 100% 20%;
+    --primary-foreground: 48 20% 98%;
+
+    --secondary: 210 25% 95%;
+    --secondary-foreground: 210 40% 12%;
+
+    --muted: 210 15% 92%;
+    --muted-foreground: 210 15% 45%;
+
+    --accent: 45 100% 85%;
+    --accent-foreground: 210 40% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 210 100% 20%;
+
+    /* Custom Maritime Design System */
+    --navy-deep: 210 100% 15%;
+    --navy-primary: 210 100% 20%;
+    --navy-light: 210 60% 35%;
+    --sea-blue: 200 80% 45%;
+    --cream: 48 20% 98%;
+    --gold: 45 100% 70%;
+    --gold-light: 45 100% 85%;
+    
+    /* Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(var(--navy-deep)), hsl(var(--navy-primary)));
+    --gradient-wave: linear-gradient(180deg, hsl(var(--cream)), hsl(var(--secondary)));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
+    
+    /* Shadows */
+    --shadow-elegant: 0 10px 40px -10px hsl(var(--navy-primary) / 0.3);
+    --shadow-card: 0 4px 20px -4px hsl(var(--navy-primary) / 0.15);
+    --shadow-glow: 0 0 30px hsl(var(--gold) / 0.4);
+    
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 100% 8%;
+    --foreground: 48 20% 98%;
+
+    --card: 210 100% 10%;
+    --card-foreground: 48 20% 98%;
+
+    --popover: 210 100% 10%;
+    --popover-foreground: 48 20% 98%;
+
+    --primary: 210 100% 85%;
+    --primary-foreground: 210 100% 15%;
+
+    --secondary: 210 30% 20%;
+    --secondary-foreground: 48 20% 98%;
+
+    --muted: 210 30% 18%;
+    --muted-foreground: 210 15% 70%;
+
+    --accent: 45 100% 75%;
+    --accent-foreground: 210 100% 15%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 48 20% 98%;
+
+    --border: 210 30% 25%;
+    --input: 210 30% 25%;
+    --ring: 210 100% 85%;
+
+    /* Dark mode maritime colors */
+    --navy-deep: 210 100% 10%;
+    --navy-primary: 210 100% 85%;
+    --navy-light: 210 60% 75%;
+    --sea-blue: 200 80% 65%;
+    --cream: 210 100% 8%;
+    --gold: 45 100% 80%;
+    --gold-light: 45 100% 90%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+
+  /* Custom animations */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-in-from-bottom-4 {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-in {
+    animation-fill-mode: both;
+  }
+
+  .fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .slide-in-from-bottom-4 {
+    animation: slide-in-from-bottom-4 0.6s ease-out;
+  }
+
+  /* Smooth scrolling for navigation */
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
